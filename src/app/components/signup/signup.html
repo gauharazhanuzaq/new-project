@@ -1,0 +1,80 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Sign Up</h2>
+    
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          class="form-control"
+          [class.invalid]="email?.invalid && email?.touched"
+        >
+        <div class="error-message" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">Email is required</span>
+          <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password"
+          class="form-control"
+          [class.invalid]="password?.invalid && password?.touched"
+        >
+        <div class="error-message" *ngIf="password?.invalid && password?.touched">
+          <span *ngIf="password?.errors?.['required']">Password is required</span>
+          <div *ngIf="password?.errors?.['passwordStrength']">
+            <span *ngIf="!password?.errors?.['passwordStrength'].hasMinLength">
+              • At least 8 characters<br>
+            </span>
+            <span *ngIf="!password?.errors?.['passwordStrength'].hasNumber">
+              • At least one number<br>
+            </span>
+            <span *ngIf="!password?.errors?.['passwordStrength'].hasSpecial">
+              • At least one special character
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="repeatPassword">Repeat Password</label>
+        <input 
+          type="password" 
+          id="repeatPassword" 
+          formControlName="repeatPassword"
+          class="form-control"
+          [class.invalid]="(repeatPassword?.invalid || signupForm.errors?.['passwordMismatch']) && repeatPassword?.touched"
+        >
+        <div class="error-message" *ngIf="repeatPassword?.touched">
+          <span *ngIf="repeatPassword?.errors?.['required']">Please repeat your password</span>
+          <span *ngIf="signupForm.errors?.['passwordMismatch'] && !repeatPassword?.errors?.['required']">
+            Passwords do not match
+          </span>
+        </div>
+      </div>
+
+      <div class="alert alert-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Creating Account...' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a routerLink="/login">Login</a>
+    </div>
+  </div>
+</div>

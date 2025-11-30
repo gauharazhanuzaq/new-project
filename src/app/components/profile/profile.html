@@ -1,0 +1,85 @@
+<div class="profile-container">
+  <!-- Sync Message Banner -->
+  <div class="sync-message" *ngIf="syncMessage">
+    <span>✓ {{ syncMessage }}</span>
+    <button class="close-btn" (click)="closeSyncMessage()">✕</button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar-section">
+        <div class="avatar" *ngIf="!getProfileImage()">
+          {{ getInitial() }}
+        </div>
+        <img 
+          *ngIf="getProfileImage()" 
+          [src]="getProfileImage()" 
+          alt="Profile Picture"
+          class="avatar-image"
+        >
+        <div class="upload-overlay">
+          <label for="file-upload" class="upload-label">
+            <span *ngIf="!uploading">📷 Change Photo</span>
+            <span *ngIf="uploading">Uploading...</span>
+          </label>
+          <input 
+            id="file-upload" 
+            type="file" 
+            accept="image/jpeg,image/png"
+            (change)="onFileSelected($event)"
+            [disabled]="uploading"
+            style="display: none"
+          >
+        </div>
+      </div>
+      <h2>Welcome!</h2>
+      <p class="profile-email">{{ user?.email }}</p>
+    </div>
+
+    <div class="upload-error" *ngIf="uploadError">
+      ⚠️ {{ uploadError }}
+    </div>
+
+    <div class="upload-info">
+      <p>📸 Supported formats: JPG, PNG</p>
+      <p>📦 Max size: 5MB (will be compressed to ~50KB)</p>
+      <p>⚡ Image compressed automatically with Web Worker</p>
+      <p>💾 Stored as base64 in Firestore</p>
+    </div>
+
+    <div class="profile-info" *ngIf="user">
+      <div class="info-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">User ID:</span>
+        <span class="value">{{ user.uid }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Email Verified:</span>
+        <span class="value">
+          <span [class.verified]="user.emailVerified" [class.not-verified]="!user.emailVerified">
+            {{ user.emailVerified ? '✓ Verified' : '✗ Not Verified' }}
+          </span>
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="label">Account Created:</span>
+        <span class="value">{{ user.metadata.creationTime | date:'medium' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Favorites:</span>
+        <span class="value">{{ favoriteCount }} books</span>
+      </div>
+    </div>
+
+    <button 
+      class="btn btn-logout" 
+      (click)="logout()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Logging out...' : 'Logout' }}
+    </button>
+  </div>
+</div>

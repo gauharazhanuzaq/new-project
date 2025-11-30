@@ -1,0 +1,43 @@
+<div class="home-container">
+
+  <section class="hero-section">
+    <h1>Discover Your Next Favorite Book</h1>
+
+    <p class="subtitle">
+      Explore millions of titles, save your favorites, and dive into new stories.
+    </p>
+
+    <div class="cta-buttons">
+      <a class="btn btn-primary" routerLink="/books">Browse Books</a>
+      <a class="btn btn-secondary" routerLink="/favorites">View Favorites</a>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2>Why Choose Readora?</h2>
+
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon">{{ f.icon }}</div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <h2>About This Project</h2>
+
+    <p>
+      Readora is a simple and elegant platform built with Angular, designed to help 
+      you explore books effortlessly through the Google Books API. Save your favorites, 
+      track what you love, and enjoy a seamless browsing experience.
+    </p>
+
+    <p>
+      Your account and preferences are safely stored using Firebase Authentication and 
+      local persistence, ensuring smooth and secure access anywhere.
+    </p>
+  </section>
+
+</div>

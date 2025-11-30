@@ -1,0 +1,178 @@
+.details-container {
+  min-height: 100vh;
+  background: #dce9f7;
+  padding: 40px 20px;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 60px 20px;
+  color: white;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #71b4fb;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.book-details {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.9);
+  color: #003671;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 30px;
+  transition: transform 0.2s;
+}
+
+.btn-back:hover {
+  transform: translateX(-5px);
+}
+
+.details-content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  background: white;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .details-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-image-section {
+  text-align: center;
+}
+
+.book-cover {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.favorite-btn-large {
+  width: 100%;
+  padding: 14px;
+  background: #9dcafb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.favorite-btn-large:hover {
+  background: #6aaef7;
+}
+
+.favorite-btn-large.active {
+  background: #489efb;
+}
+
+.book-info-section {
+  overflow: hidden;
+}
+
+.book-title {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.book-subtitle {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 30px;
+  font-weight: 400;
+}
+
+.info-grid {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #003671;
+}
+
+.info-value {
+  color: #333;
+}
+
+.description-section {
+  margin-bottom: 30px;
+}
+
+.description-section h3 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.description-section p {
+  line-height: 1.8;
+  color: #555;
+}
+
+.action-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-link {
+  padding: 12px 24px;
+  background: #7bb7f7;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-link:hover {
+  background: #52a1f6;
+}

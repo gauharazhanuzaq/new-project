@@ -1,0 +1,126 @@
+<div class="books-container">
+  <div class="search-section">
+    <h1>Discover Books</h1>
+    <div class="search-box">
+      <input 
+        type="text" 
+        [ngModel]="searchQuery"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="Search for books..."
+        class="search-input"
+      >
+    </div>
+    <p class="search-hint">Search updates automatically as you type</p>
+  </div>
+
+  <div class="books-content">
+    <div class="offline-warning" *ngIf="(isOnline$ | async) === false">
+      <div class="warning-content">
+        <span class="warning-icon">⚠️</span>
+        <div>
+          <strong>You're offline</strong>
+          <p>Search is disabled. You can view cached books or check your <a routerLink="/favorites">favorites</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar" *ngIf="!loading && books.length > 0">
+      <div class="results-info">
+        Found {{ totalItems.toLocaleString() }} results
+      </div>
+      <div class="page-size-selector">
+        <label for="pageSize">Items per page:</label>
+        <select 
+          id="pageSize" 
+          [(ngModel)]="itemsPerPage" 
+          (change)="onPageSizeChange()"
+          class="page-size-select"
+        >
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="loading-spinner" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading books...</p>
+    </div>
+
+    <div class="books-grid" *ngIf="!loading && books.length > 0">
+      <div class="book-card" *ngFor="let book of books">
+        <a [routerLink]="['/books', book.id]" class="book-link">
+          <div class="book-image">
+            <img [src]="getBookImage(book)" [alt]="book.volumeInfo.title">
+            <button 
+              class="favorite-btn"
+              [class.active]="isFavorite(book.id)"
+              (click)="toggleFavorite(book, $event)"
+              title="{{ isFavorite(book.id) ? 'Remove from favorites' : 'Add to favorites' }}"
+            >
+              {{ isFavorite(book.id) ? '❤️' : '🤍' }}
+            </button>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">{{ book.volumeInfo.title }}</h3>
+            <p class="book-authors">{{ getAuthors(book) }}</p>
+            <p class="book-date" *ngIf="book.volumeInfo.publishedDate">
+              {{ book.volumeInfo.publishedDate | date: 'yyyy' }}
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="pagination" *ngIf="!loading && books.length > 0 && getTotalPages() > 1">
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(1)"
+      >
+        ⟪ First
+      </button>
+      
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)"
+      >
+        ‹ Prev
+      </button>
+
+      <button 
+        *ngFor="let page of getPageNumbers()"
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)"
+      >
+        {{ page }}
+      </button>
+
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === getTotalPages()"
+        (click)="goToPage(currentPage + 1)"
+      >
+        Next ›
+      </button>
+
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === getTotalPages()"
+        (click)="goToPage(getTotalPages())"
+      >
+        Last ⟫
+      </button>
+    </div>
+
+    <div class="pagination-info" *ngIf="!loading && books.length > 0">
+      Page {{ currentPage }} of {{ getTotalPages() }} 
+      (showing {{ books.length }} of {{ totalItems.toLocaleString() }} items)
+    </div>
+  </div>
+</div>

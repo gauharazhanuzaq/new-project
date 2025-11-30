@@ -1,0 +1,71 @@
+<div class="favorites-container">
+
+  <div class="favorites-header">
+    <h1>Your Favorites</h1>
+
+    <button 
+      class="btn-clear" 
+      (click)="clearAll()"
+      *ngIf="favorites.length > 0"
+    >
+      Clear All
+    </button>
+  </div>
+
+  <div *ngIf="favorites.length === 0" class="empty-state">
+    <div class="empty-icon">💔</div>
+    <h2>No favorites yet</h2>
+    <p>Browse books and add the ones you love to your favorites.</p>
+
+    <a routerLink="/books" class="btn-browse">
+      Browse Books
+    </a>
+  </div>
+
+  <div *ngIf="favorites.length > 0" class="favorites-grid">
+
+    <div 
+      class="book-card" 
+      *ngFor="let book of favorites"
+    >
+      <a 
+        class="book-link"
+        [routerLink]="['/books', book.id]"
+      >
+        <div class="book-image">
+          <img 
+            [src]="getBookImage(book)"
+            [alt]="book.volumeInfo.title"
+          >
+
+          <button 
+            class="remove-btn"
+            (click)="removeFromFavorites(book.id, $event)"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="book-info">
+          <div 
+            class="book-title"
+          >
+            {{ book.volumeInfo.title }}
+          </div>
+
+          <div 
+            class="book-authors"
+          >
+            {{ getAuthors(book) }}
+          </div>
+
+          <div class="book-date">
+            {{ book.volumeInfo.publishedDate || 'N/A' }}
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</div>

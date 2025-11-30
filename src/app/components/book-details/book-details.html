@@ -1,0 +1,106 @@
+<div class="details-container">
+  <div class="loading-spinner" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading book details...</p>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage && !loading">
+    {{ errorMessage }}
+    <button class="btn-back" (click)="goBack()">Back to Books</button>
+  </div>
+
+  <div class="book-details" *ngIf="book && !loading">
+    <button class="btn-back" (click)="goBack()">← Back to Books</button>
+
+    <div class="details-content">
+      <div class="book-image-section">
+        <img [src]="getBookImage()" [alt]="book.volumeInfo.title" class="book-cover">
+        <button 
+          class="favorite-btn-large"
+          [class.active]="isFavorite()"
+          (click)="toggleFavorite()"
+        >
+          {{ isFavorite() ? '❤️ Remove from Favorites' : '🤍 Add to Favorites' }}
+        </button>
+      </div>
+
+      <div class="book-info-section">
+        <h1 class="book-title">{{ book.volumeInfo.title }}</h1>
+        <h2 class="book-subtitle" *ngIf="book.volumeInfo.subtitle">
+          {{ book.volumeInfo.subtitle }}
+        </h2>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Author(s):</span>
+            <span class="info-value">{{ getAuthors() }}</span>
+          </div>
+
+          <div class="info-item" *ngIf="book.volumeInfo.publisher">
+            <span class="info-label">Publisher:</span>
+            <span class="info-value">{{ book.volumeInfo.publisher }}</span>
+          </div>
+
+          <div class="info-item" *ngIf="book.volumeInfo.publishedDate">
+            <span class="info-label">Published:</span>
+            <span class="info-value">{{ book.volumeInfo.publishedDate }}</span>
+          </div>
+
+          <div class="info-item" *ngIf="book.volumeInfo.pageCount">
+            <span class="info-label">Pages:</span>
+            <span class="info-value">{{ book.volumeInfo.pageCount }}</span>
+          </div>
+
+          <div class="info-item" *ngIf="book.volumeInfo.language">
+            <span class="info-label">Language:</span>
+            <span class="info-value">{{ book.volumeInfo.language.toUpperCase() }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Categories:</span>
+            <span class="info-value">{{ getCategories() }}</span>
+          </div>
+
+          <div class="info-item" *ngIf="book.volumeInfo.averageRating">
+            <span class="info-label">Rating:</span>
+            <span class="info-value">
+              {{ book.volumeInfo.averageRating }} / 5 
+              ({{ book.volumeInfo.ratingsCount }} reviews)
+            </span>
+          </div>
+
+          <div class="info-item" *ngIf="book.saleInfo?.listPrice?.amount">
+            <span class="info-label">Price:</span>
+            <span class="info-value">
+              {{ book.saleInfo!.listPrice!.amount }} {{ book.saleInfo!.listPrice!.currencyCode }}
+            </span>
+          </div>
+        </div>
+
+        <div class="description-section" *ngIf="book.volumeInfo.description">
+          <h3>Description</h3>
+          <p [innerHTML]="book.volumeInfo.description"></p>
+        </div>
+
+        <div class="action-links" *ngIf="book.volumeInfo.previewLink || book.volumeInfo.infoLink">
+          <a 
+            *ngIf="book.volumeInfo.previewLink" 
+            [href]="book.volumeInfo.previewLink" 
+            target="_blank" 
+            class="btn-link"
+          >
+            Preview Book
+          </a>
+          <a 
+            *ngIf="book.volumeInfo.infoLink" 
+            [href]="book.volumeInfo.infoLink" 
+            target="_blank" 
+            class="btn-link"
+          >
+            More Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

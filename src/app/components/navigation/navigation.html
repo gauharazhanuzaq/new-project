@@ -1,0 +1,50 @@
+<div class="offline-banner" *ngIf="(isOnline$ | async) === false">
+  <div class="offline-banner-content">
+    <span>📡 You're offline - Some features are limited.</span>
+    <a routerLink="/offline" class="offline-link">What can I do?</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="nav-logo">📚 Readora</a>
+
+    <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+      <span>☰</span>
+    </button>
+
+    <div class="nav-menu" [class.active]="mobileMenuOpen">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Home
+      </a>
+      <a routerLink="/books" routerLinkActive="active" class="nav-link"> Books </a>
+      <a routerLink="/favorites" routerLinkActive="active" class="nav-link"> Favorites </a>
+
+      <div class="nav-auth" *ngIf="!user">
+        <a routerLink="/login" routerLinkActive="active" class="nav-link"> Login </a>
+        <a routerLink="/signup" routerLinkActive="active" class="nav-link btn-signup"> Sign Up </a>
+      </div>
+
+      <div class="nav-auth" *ngIf="user">
+        <div class="user-avatar" routerLink="/profile">
+          <img
+            *ngIf="userProfile?.photoURL"
+            [src]="userProfile!.photoURL"
+            alt="Profile"
+            class="avatar-img"
+          />
+          <div *ngIf="!userProfile?.photoURL" class="avatar-placeholder">
+            {{ getUserInitial() }}
+          </div>
+        </div>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link"> Profile </a>
+        <button class="nav-link btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

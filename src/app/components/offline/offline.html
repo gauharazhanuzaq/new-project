@@ -1,0 +1,25 @@
+<div class="offline-container">
+  <div class="offline-content">
+    <div class="offline-icon">📡</div>
+    <h1>You're Offline</h1>
+    <p>It looks like you've lost your internet connection.</p>
+    <p>Don't worry, your favorites are still saved locally!</p>
+    
+    <button class="retry-btn" (click)="retry()">
+      Try Again
+    </button>
+    
+    <div class="offline-tips">
+      <h3>What you can still do:</h3>
+      <ul>
+        <li>View your saved favorites</li>
+        <li>Browse previously loaded books</li>
+        <li>Access cached content</li>
+      </ul>
+    </div>
+    
+    <a routerLink="/favorites" class="link-favorites">
+      Go to Favorites →
+    </a>
+  </div>
+</div>
