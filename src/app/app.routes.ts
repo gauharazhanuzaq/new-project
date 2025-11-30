@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-<<<<<<< HEAD
 import { HomeComponent } from './components/home/home';
 import { SignupComponent } from './components/signup/signup';
 import { LoginComponent } from './components/login/login';
@@ -21,15 +20,3 @@ export const routes: Routes = [
   { path: 'offline', component: OfflineComponent },
   { path: '**', redirectTo: '' }
 ];
-=======
-import { Faq } from './faq/faq';
-import { MyStory } from './my-story/my-story';
-import { ApiDemoComponent } from './api-demo/api-demo';
-
-export const routes: Routes = [
-  { path: '', redirectTo: 'my-story', pathMatch: 'full' },
-  { path: 'My story', component: MyStory },
-  { path: 'Faq', component: Faq },
-  { path: 'What people say?', component: ApiDemoComponent },
-];
->>>>>>> 7c181d3ad8f677060f827c8d7999d9f85015e4ee

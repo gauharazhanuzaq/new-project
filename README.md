@@ -1,8 +1,5 @@
-<<<<<<< HEAD
+
 # Newproject
-=======
-# Dayx
->>>>>>> 7c181d3ad8f677060f827c8d7999d9f85015e4ee
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
 
