@@ -15,7 +15,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'books', component: BooksListComponent },
   { path: 'books/:id', component: BookDetailsComponent },
-  { path: 'favorites', component: FavoritesComponent, canActivate: [authGuard] },
+  { path: 'favorites', component: FavoritesComponent},
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'offline', component: OfflineComponent },
   { path: '**', redirectTo: '' }
